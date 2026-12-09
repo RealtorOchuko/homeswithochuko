@@ -29,6 +29,9 @@
 - [Rockridge, Oakland](https://homeswithochuko.com/rockridge.html): Home prices, BART commute, schools, Upper vs. Lower Rockridge, wildfire insurance and a builder's inspection checklist
 - [Mission San Jose, Fremont](https://homeswithochuko.com/mission-san-jose.html): Home prices, school boundaries, commute, earthquake and hillside notes, and a builder's inspection checklist
 - [Newark](https://homeswithochuko.com/newark.html): Home prices, Newark vs. Fremont, the Dumbarton Bridge commute, schools, flood and soil notes, and a builder's inspection checklist
+- [Ardenwood, Fremont](https://homeswithochuko.com/ardenwood.html): Home prices, the Dumbarton Bridge commute, schools, HOA notes and a builder's inspection checklist for 1980s–2000s homes
+- [Warm Springs, Fremont](https://homeswithochuko.com/warm-springs.html): Home prices, BART and I-680 commute, school boundaries, new-construction notes and a builder's inspection checklist
+- [Willow Glen, San Jose](https://homeswithochuko.com/willow-glen.html): Home prices, Lincoln Avenue, schools, commute, older-home and tree rules, and a builder's inspection checklist
 
 ## Blog posts
 
