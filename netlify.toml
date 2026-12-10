@@ -4,3 +4,7 @@
 
 [build.environment]
   NODE_VERSION = "20"
+
+# Tells Bing and other search engines about new or updated pages after each deploy
+[[plugins]]
+  package = "./plugins/indexnow"
