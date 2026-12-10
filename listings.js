@@ -23,4 +23,6 @@
   } else {
     load();
   }
+  // Fallback: load anyway a few seconds after the page finishes loading
+  window.addEventListener("load", function () { setTimeout(load, 3000); });
 })();
