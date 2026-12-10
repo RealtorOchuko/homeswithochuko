@@ -36,6 +36,10 @@
 - [Noe Valley, San Francisco](https://homeswithochuko.com/noe-valley.html): Home prices, 24th Street, sunny weather, schools, Peninsula commute and a builder's checklist for remodeled Victorians
 - [Bernal Heights, San Francisco](https://homeswithochuko.com/bernal-heights.html): Home prices, Cortland Avenue, the hilltop park, commute options and a builder's checklist for steep lots and cottages
 - [Sunset District, San Francisco](https://homeswithochuko.com/sunset-district.html): Home prices, Inner vs. Outer Sunset, fog, the N Judah, schools and a builder's checklist for 1930s–1940s homes
+- [Montclair, Oakland](https://homeswithochuko.com/montclair.html): Home prices, Montclair Village, hillside living, schools, commute, wildfire insurance and a builder's inspection checklist
+- [Burlingame, Peninsula](https://homeswithochuko.com/burlingame.html): Home prices, Burlingame Avenue and Broadway, top-rated schools, Caltrain commute and a builder's inspection checklist
+- [San Mateo, Peninsula](https://homeswithochuko.com/san-mateo.html): Home prices, downtown and Hillsdale, schools, Caltrain commute, neighborhoods and a builder's inspection checklist
+- [Almaden Valley, San Jose](https://homeswithochuko.com/almaden-valley.html): Home prices, schools, hillside and trail living, commute and a builder's inspection checklist
 
 ## Blog posts
 
