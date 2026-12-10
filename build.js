@@ -52,7 +52,7 @@ collections:
       - {label: Draft (hide from site), name: draft, widget: boolean, default: false}
       - {label: Post, name: body, widget: markdown}
 `;
-const SKIP = new Set(["dist", "node_modules", "content", ".git", ".github", "build.js", "package.json", "package-lock.json", "netlify.toml", "README.md", ".gitignore"]);
+const SKIP = new Set(["dist", "node_modules", "content", ".git", ".github", "build.js", "package.json", "package-lock.json", "netlify.toml", "README.md", ".gitignore", "plugins"]);
 
 const esc = s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const toDate = d => { if (!d) return new Date(); const x = d instanceof Date ? d : new Date(String(d).length === 10 ? d + "T12:00:00Z" : d); return isNaN(x) ? new Date() : x; };
