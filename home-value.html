@@ -108,7 +108,7 @@
 
         <div class="fstep" data-step="2">
           <h3>Where should I send it?</h3>
-          <p class="hint">I prepare every valuation myself and send it personally. No automated drip campaigns.</p>
+          <p class="hint">I prepare every valuation myself and send it personally.</p>
           <div class="fields">
             <div><label class="f" for="hvName">Name *</label><input id="hvName" name="name" autocomplete="name" required></div>
             <div><label class="f" for="hvPhone">Phone</label><input id="hvPhone" name="phone" type="tel" autocomplete="tel"></div>
@@ -242,7 +242,7 @@
       next.disabled=true; next.textContent="Sending…";
       try{
         const r=await fetch(ep,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(payload)});
-        if(!r.ok) throw 0; done();
+        if(!r.ok) throw 0; window.toFUB&&toFUB(payload); done();
       }catch(e){$("#hvErr2").textContent="Something went wrong. Please text or email me directly."}
       next.disabled=false; if(step===2) next.textContent="Get my valuation";
     }else{

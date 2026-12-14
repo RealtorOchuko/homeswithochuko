@@ -22,6 +22,12 @@ const SITE_CONFIG = {
   linkedin:  "https://www.linkedin.com/in/agentochuko/"
 };
 
+/* Sends each lead into Follow Up Boss too (netlify/functions/fub-lead.js).
+   Runs after Formspree accepts the form, and never blocks the visitor. */
+window.toFUB = function(payload){
+  try{ fetch("/.netlify/functions/fub-lead",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload),keepalive:true}).catch(()=>{}); }catch(e){}
+};
+
 /* Community cards on the homepage: edit, add or remove freely */
 const COMMUNITIES = [
   {slug:"san-francisco", name:"San Francisco", tag:"City living", text:"Victorians, view condos and 40-plus distinct neighborhoods, from Pacific Heights to Noe Valley.", img:"https://images.unsplash.com/photo-1685636916180-fc0ee6ad581b?auto=format&fit=crop&w=1000&q=80", g:["#9BA8A6","#5F6E6C"]},
@@ -131,7 +137,7 @@ const COMMUNITIES = [
       next.disabled=true; next.textContent="Sending…";
       try{
         const r=await fetch(C.formEndpoint,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(payload)});
-        if(!r.ok) throw 0; go(4); guideLink();
+        if(!r.ok) throw 0; toFUB(payload); go(4); guideLink();
         if(window.fbq) fbq("track","Lead",{content_name:data.intent||"Contact"});
       }catch(e){err.textContent="Something went wrong. Please text or email me directly."}
       next.disabled=false; if(step===3) next.textContent="Send";
