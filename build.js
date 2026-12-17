@@ -84,7 +84,7 @@ fs.copyFileSync(homeSrc, path.join(OUT, "index.html"));
 fs.mkdirSync(path.join(OUT, "admin"), { recursive: true });
 fs.writeFileSync(path.join(OUT, "admin", "index.html"), `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Blog editor | Ochuko Ekuke</title></head>
-<body><script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script><script>CMS.registerPreviewStyle("/styles.css");</script></body></html>`);
+<body><script src="https://unpkg.com/decap-cms@3.20.0/dist/decap-cms.js" integrity="sha384-HwuwUUFG7xQ+KVx/w3JXTR0f8lFB70dK+z1dLpZcbwrE2d8r6b18AxDgX4iuUl12" crossorigin="anonymous"></script><script>CMS.registerPreviewStyle("/styles.css");</script></body></html>`);
 fs.writeFileSync(path.join(OUT, "admin", "config.yml"), CMS_CONFIG);
 
 // ---------- 2. read posts ----------
