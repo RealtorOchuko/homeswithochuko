@@ -413,3 +413,6 @@ footer .brand .mark{height:40px}
 .YLOPO_resultsWidget .gallery-card-b-image-container>a{display:block}
 .YLOPO_resultsWidget .info-block,.YLOPO_resultsWidget .info-block span{text-align:left!important;align-items:flex-start!important}
 .YLOPO_resultsWidget .property-details-wrap .gallery-card-b-generate-sort-block{text-align:left!important;justify-content:flex-start!important}
+
+/* About page title */
+.about h1{font-size:clamp(38px,4.8vw,58px);margin:14px 0 18px}
