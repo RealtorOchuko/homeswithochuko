@@ -124,7 +124,7 @@ const head = ({ title, description, url, image, type = "website", jsonld = "" })
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/styles.css"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="canonical" href="${url}">
 <link rel="alternate" type="application/rss+xml" title="Ochuko Ekuke Blog" href="/blog/feed.xml">
 <meta property="og:type" content="${type}">
@@ -140,7 +140,7 @@ ${pixel}
 const header = `<body>
 <div class="util"><div class="wrap"><span class="area">Serving San Francisco, the Peninsula, Oakland, Fremont &amp; San Jose</span><span class="links"><a href="#" data-sms>Text me</a><a href="#" data-tel>Call (510) 552-9481</a></span></div></div>
 <header><div class="wrap">
-  <a href="/" class="brand" aria-label="Ochuko Ekuke home"><span class="mono">OE</span><span><div class="brand-name">Ochuko Ekuke</div><div class="brand-sub">Mosaik Real Estate</div></span></a>
+  <a href="/" class="brand" aria-label="Ochuko Ekuke home"><img class="mark" src="/logo-mark.svg" alt="" width="65" height="42"><span><div class="brand-name">Ochuko Ekuke</div><div class="brand-sub">Mosaik Real Estate</div></span></a>
   <nav aria-label="Main"><button class="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
     <ul>
       <li><a href="/#search">Search Homes</a></li>
@@ -148,7 +148,7 @@ const header = `<body>
       <li><a href="/home-value.html">Home Value</a></li>
       <li><a href="/#communities">Communities</a></li>
       <li><a href="/blog/" aria-current="page">Blog</a></li>
-      <li><a href="/#about">About</a></li>
+      <li><a href="/about">About</a></li>
       <li><a href="/#start" class="btn btn-dark">Let's Talk</a></li>
     </ul></nav>
 </div></header>

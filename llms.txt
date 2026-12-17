@@ -12,6 +12,7 @@
 ## Main pages
 
 - [Home](https://homeswithochuko.com/): Overview of services, home search, client reviews, FAQ and contact form
+- [About Ochuko](https://homeswithochuko.com/about.html): Ochuko's background in construction and real estate, his consultative approach, how working together works, and client reviews
 - [What's my home worth?](https://homeswithochuko.com/home-value.html): Request a personal home valuation prepared by Ochuko
 - [Home search](https://search.sfbayhomesearch.com/): Search active Bay Area MLS listings
 - [Blog](https://homeswithochuko.com/blog/): Bay Area market updates and advice for buyers, sellers and investors

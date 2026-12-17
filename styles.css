@@ -362,3 +362,54 @@ nav a[aria-current="page"]::after{width:100%}
 .hv-band .btn{justify-self:start}
 @media (max-width:1020px){.post-grid{grid-template-columns:1fr 1fr}}
 @media (max-width:640px){.post-grid{grid-template-columns:1fr}.post-body{font-size:16.5px}}
+
+
+/* ---------- Logo mark (Dec 2026) ---------- */
+.brand .mark{height:42px;width:auto;display:block;flex:none}
+footer .brand .mark{height:40px}
+@media (max-width:640px){.brand .mark{height:36px}}
+
+/* ---------- Mobile: show portrait near the top of the hero ---------- */
+@media (max-width:1020px){
+  .hero-grid{gap:28px}
+  .hero-grid .portrait-wrap{order:-1;max-width:230px;margin:14px 0 0 14px}
+  .hero-grid .portrait{aspect-ratio:1/1}
+  .hero-grid .portrait img{object-position:50% 18%}
+}
+@media (max-width:640px){
+  .hero-grid .portrait-wrap{max-width:170px}
+  .comm-grid .town .img,.comm-grid .town:nth-child(-n+2) .img{aspect-ratio:16/9}
+}
+
+/* ---------- About link under short bio ---------- */
+.more-link{display:inline-block;margin-top:6px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;border-bottom:1px solid var(--bronze);padding-bottom:3px}
+
+/* ---- Live listings (IDX widget): match site style ---- */
+.YLOPO_resultsWidget{margin-top:8px}
+.YLOPO_resultsWidget .widget-gallery-container{display:grid!important;grid-template-columns:repeat(3,1fr);gap:28px;width:100%!important;max-width:none!important;margin:0!important}
+.YLOPO_resultsWidget .widget-gallery-container::before,.YLOPO_resultsWidget .widget-gallery-container::after{display:none!important}
+.YLOPO_resultsWidget .grid-view-item{width:auto!important;margin:0!important;float:none!important}
+.YLOPO_resultsWidget .gallery-card-b,.YLOPO_resultsWidget .gallery-card-b-main-card{height:100%}
+.YLOPO_resultsWidget .gallery-card-b-main-card{border:1px solid var(--line)!important;border-radius:var(--r)!important;background:var(--paper)!important;overflow:hidden;transition:transform .35s ease,box-shadow .35s ease;display:flex;flex-direction:column}
+.YLOPO_resultsWidget .gallery-card-b-main-card:hover{transform:translateY(-3px);box-shadow:0 18px 40px -24px rgba(28,27,25,.35)}
+.YLOPO_resultsWidget .gallery-card-b-image-container{height:auto!important;aspect-ratio:4/3}
+.YLOPO_resultsWidget .listing-status-flag{font-family:var(--sans)!important;font-size:10.5px!important;letter-spacing:.14em;text-transform:uppercase;background:rgba(28,27,25,.78)!important;color:var(--ivory)!important;padding:6px 12px!important;border-radius:2px;top:14px!important;left:14px!important}
+.YLOPO_resultsWidget .gallery-card-b-details-container{text-align:left!important;padding:22px 22px 0!important;flex:1;display:flex;flex-direction:column}
+.YLOPO_resultsWidget .gallery-card-b-address-block{padding:0 0 16px!important;text-align:left!important;font-family:var(--serif)!important;font-size:23px!important;line-height:1.2;color:var(--ink)!important}
+.YLOPO_resultsWidget .gallery-card-b-address-block .locality{font-family:var(--sans)!important;font-size:13px!important;color:var(--muted)!important;margin-top:4px}
+.YLOPO_resultsWidget .summary-info{border-top:1px solid var(--line)!important;padding:14px 0!important;gap:0;justify-content:space-between}
+.YLOPO_resultsWidget .info-block{border:0!important;padding:0!important;text-align:left!important;font-family:var(--sans)!important;font-size:14px!important;color:var(--ink)!important;flex:0 0 auto!important;width:auto!important}
+.YLOPO_resultsWidget .info-block .label{display:block;font-size:10px!important;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)!important;margin-bottom:3px}
+.YLOPO_resultsWidget .info-block:first-child span:last-child{font-weight:600}
+.YLOPO_resultsWidget .property-details-wrap{margin-top:auto}
+.YLOPO_resultsWidget .gallery-card-b-generate-sort-block{background:transparent!important;border-top:1px solid var(--line)!important;padding:14px 0 18px!important;text-align:left!important;font-family:var(--sans)!important;font-size:11px!important;letter-spacing:.14em;text-transform:uppercase;color:var(--bronze)!important}
+@media (max-width:1020px){.YLOPO_resultsWidget .widget-gallery-container{grid-template-columns:repeat(2,1fr);gap:22px}}
+@media (max-width:640px){.YLOPO_resultsWidget .widget-gallery-container{grid-template-columns:1fr}.YLOPO_resultsWidget .grid-view-item:nth-child(n+4){display:none!important}}
+.YLOPO_resultsWidget .gallery-card-b{width:100%!important;max-width:none!important}
+.YLOPO_resultsWidget .gallery-card-b-summary-details{border:0!important;padding:0!important;margin:0!important;width:auto!important;background:transparent!important}
+.YLOPO_resultsWidget .gallery-card-b-address-block .layout{width:100%!important;display:block!important;text-align:left!important;margin:0!important}
+.YLOPO_resultsWidget .gallery-card-b-image-container,.YLOPO_resultsWidget .gallery-card-b-image-container>a,.YLOPO_resultsWidget .listing-image-with-map-image-layout,.YLOPO_resultsWidget .listin-image-with-map-compliance-bin{width:100%!important;max-width:none!important;height:100%!important}
+.YLOPO_resultsWidget .gallery-card-b-image-container{height:auto!important}
+.YLOPO_resultsWidget .gallery-card-b-image-container>a{display:block}
+.YLOPO_resultsWidget .info-block,.YLOPO_resultsWidget .info-block span{text-align:left!important;align-items:flex-start!important}
+.YLOPO_resultsWidget .property-details-wrap .gallery-card-b-generate-sort-block{text-align:left!important;justify-content:flex-start!important}
