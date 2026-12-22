@@ -76,84 +76,33 @@ const COMMUNITIES = [
   };
   $$("[data-idx]").forEach(a=>{ if(idxReady){a.href=idx(a.dataset.idx);a.target="_blank";a.rel="noopener"}
     else{a.href="#start";a.addEventListener("click",e=>{e.preventDefault();toForm("Buy",a.dataset.idx)})} });
+  // Free-text search: a 5-digit ZIP or a city name
+  const qIn=$("#q");
+  const idxQ=(text)=>{
+    const t=text.trim().replace(/,?\s*(ca|california)\.?$/i,"").trim();
+    const q=["s[orderBy]=sourceCreationDate%2Cdesc","s[page]=1"];
+    const zip=t.match(/^\d{5}$/);
+    if(zip) q.push("s[locations][0][postalCode]="+zip[0],"s[locations][0][state]=CA");
+    else q.push("s[locations][0][city]="+encodeURIComponent(t.replace(/\b\w/g,c=>c.toUpperCase())),"s[locations][0][state]=CA");
+    const v=id=>($("#"+id)||{}).value||"";
+    if(v("minP")) q.push("s[minPrice]="+v("minP"));
+    if(v("maxP")) q.push("s[maxPrice]="+v("maxP"));
+    if(v("beds")) q.push("s[beds]="+v("beds"));
+    return C.idxUrl+"?"+q.join("&");
+  };
+  if(qIn){
+    qIn.addEventListener("input",()=>{ if(qIn.value.trim()) $$("#regionChips .chip").forEach(x=>x.classList.remove("on")); });
+    $$("#regionChips .chip").forEach(c=>c.addEventListener("click",()=>{ qIn.value=""; }));
+  }
   const sf=$("#search"); if(sf) sf.addEventListener("submit",e=>{
     e.preventDefault();
-    if(idxReady) window.open(idx($("#regionChips .on").textContent),"_blank","noopener");
-    else toForm("Buy",$("#regionChips .on").textContent);
+    const typed=qIn&&qIn.value.trim();
+    const chip=$("#regionChips .on"); const area=chip?chip.textContent:"San Francisco";
+    if(idxReady) window.open(typed?idxQ(typed):idx(area),"_blank","noopener");
+    else toForm("Buy",typed||area);
   });
 
   // Communities (homepage only)
-  const grid=$("#commGrid");
-  if(grid){
-    grid.innerHTML=COMMUNITIES.map(c=>`
-      <a class="town" href="${c.slug}.html">
-        <div class="img" style="background:linear-gradient(180deg,rgba(28,27,25,0) 55%,rgba(28,27,25,.45)),url('${c.img}') center/cover,linear-gradient(150deg,${c.g[0]},${c.g[1]})"><span>${c.tag}</span></div>
-        <div class="body"><h3>${c.name}</h3><p>${c.text}</p><span class="more">Explore ${c.name} →</span></div>
-      </a>`).join("");
-  }
-
-  // Lead form
-  const lead=$("#lead");
-  if(lead){
-  const data={intent:"",guide:""}; let step=1;
-  const pc=document.body.dataset.community; if(pc) $("#areas").value=pc;
-  const steps=$$(".fstep"), bars=$$(".progress i"), next=$("#next"), back=$("#back"), skip=$("#skip"), err=$("#err");
-  function go(n){
-    step=n; steps.forEach(s=>s.classList.toggle("on",+s.dataset.step===n));
-    bars.forEach((b,i)=>b.classList.toggle("on",i<Math.min(n,3)));
-    back.style.visibility=(n>1&&n<4)?"visible":"hidden";
-    skip.style.display=n===2?"inline":"none";
-    next.textContent=n===3?"Send":"Continue";
-    $("#fnav").style.display=n===4?"none":"flex";
-    err.textContent="";
-  }
-  // Guides that are ready to download right after the form is sent
-  const GUIDE_FILES={"Preparing to Sell":"/preparing-to-sell-bay-area-sellers-guide.pdf","Bay Area Buyer's Guide":"/bay-area-buyers-guide.pdf","Investor Numbers":"/investor-numbers-guide.pdf","Moving to the Bay Area":"/moving-to-the-bay-area-guide.pdf","South Bay Schools & Commutes":"/south-bay-schools-and-commutes-guide.pdf","ADUs & Added Value":"/adus-and-added-value-guide.pdf"};
-  function guideLink(){
-    const f=GUIDE_FILES[data.guide], d=$(".fstep[data-step='4'] .done"); if(!f||!d||d.querySelector(".dl")) return;
-    d.insertAdjacentHTML("beforeend",'<p class="dl" style="margin-top:18px"><a class="btn btn-dark" href="'+f+'" target="_blank" rel="noopener" download>Download your guide (PDF)</a></p>');
-  }
-  function pick(v){
-    data.intent=v; $$(".opt").forEach(o=>o.classList.toggle("on",o.dataset.v===v));
-  }
-  $$(".opt").forEach(o=>o.addEventListener("click",()=>{pick(o.dataset.v);setTimeout(()=>go(2),180)}));
-  $$("[data-intent]").forEach(a=>a.addEventListener("click",()=>{pick(a.dataset.intent);go(2)}));
-  $$("[data-area]").forEach(a=>a.addEventListener("click",()=>{$("#areas").value=a.dataset.area;pick("Buy");go(2)}));
-  $$("[data-guide]").forEach(b=>b.addEventListener("click",()=>{
-    data.guide=b.dataset.guide; $("#guideName").textContent=data.guide; pick("Guide"); go(3);
-    $("#start").scrollIntoView({behavior:"smooth"});
-  }));
-  back.addEventListener("click",()=>go(step-1));
-  skip.addEventListener("click",()=>go(3));
-  next.addEventListener("click",async()=>{
-    if(step===1){ if(!data.intent){pick("Exploring")} return go(2); }
-    if(step===2) return go(3);
-    const name=$("#name").value.trim(), email=$("#email").value.trim();
-    if(!name||!/^\S+@\S+\.\S+$/.test(email)){err.textContent="Please add your name and a valid email.";return}
-    if(!$("#consent").checked){err.textContent="Please check the box so I can contact you.";return}
-    const payload={intent:data.intent,guide:data.guide,name,email,phone:$("#phone").value,budget:$("#budget").value,
-      timeline:$("#timeline").value,areas:$("#areas").value,financing:$("#financing").value,message:$("#msg").value,consent:"yes",source:location.href};
-    if(C.formEndpoint){
-      next.disabled=true; next.textContent="Sending…";
-      try{
-        const r=await fetch(C.formEndpoint,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(payload)});
-        if(!r.ok) throw 0; toFUB(payload); go(4); guideLink();
-        if(window.fbq) fbq("track","Lead",{content_name:data.intent||"Contact"});
-      }catch(e){err.textContent="Something went wrong. Please text or email me directly."}
-      next.disabled=false; if(step===3) next.textContent="Send";
-    }else{
-      const body=Object.entries(payload).filter(([,v])=>v).map(([k,v])=>k+": "+v).join("\n");
-      location.href="mailto:"+C.email+"?subject="+encodeURIComponent("Website inquiry: "+(data.intent||"General"))+"&body="+encodeURIComponent(body);
-      go(4); guideLink();
-    }
-  });
-
-  }
-
-  // Reveal on scroll
-  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
-  $$(".reveal").forEach(el=>io.observe(el));
-})();// Communities (homepage only)
   const grid=$("#commGrid");
   if(grid){
     grid.innerHTML=COMMUNITIES.map(c=>`
