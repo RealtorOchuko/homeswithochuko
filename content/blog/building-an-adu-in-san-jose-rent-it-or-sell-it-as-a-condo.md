@@ -21,7 +21,7 @@ A few details from the city's announcement are worth noting:
 
 \- The developer completed permitting in about 60 days, not counting the time it spent on its own revisions.
 
-\- The unit had \*\*detached utilities, private parking, its own exterior entry and no HOA fees\*\*.
+\- The unit had detached utilities, private parking, its own exterior entry and no HOA fees.
 
 \- The city has an ADU Condominium Checklist to help you see whether a property qualifies, plus two "ADU Ally" staff members who help owners through the process.
 
