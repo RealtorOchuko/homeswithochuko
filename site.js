@@ -76,10 +76,30 @@ const COMMUNITIES = [
   };
   $$("[data-idx]").forEach(a=>{ if(idxReady){a.href=idx(a.dataset.idx);a.target="_blank";a.rel="noopener"}
     else{a.href="#start";a.addEventListener("click",e=>{e.preventDefault();toForm("Buy",a.dataset.idx)})} });
+  // Free-text search: a 5-digit ZIP or a city name
+  const qIn=$("#q");
+  const idxQ=(text)=>{
+    const t=text.trim().replace(/,?\s*(ca|california)\.?$/i,"").trim();
+    const q=["s[orderBy]=sourceCreationDate%2Cdesc","s[page]=1"];
+    const zip=t.match(/^\d{5}$/);
+    if(zip) q.push("s[locations][0][postalCode]="+zip[0],"s[locations][0][state]=CA");
+    else q.push("s[locations][0][city]="+encodeURIComponent(t.replace(/\b\w/g,c=>c.toUpperCase())),"s[locations][0][state]=CA");
+    const v=id=>($("#"+id)||{}).value||"";
+    if(v("minP")) q.push("s[minPrice]="+v("minP"));
+    if(v("maxP")) q.push("s[maxPrice]="+v("maxP"));
+    if(v("beds")) q.push("s[beds]="+v("beds"));
+    return C.idxUrl+"?"+q.join("&");
+  };
+  if(qIn){
+    qIn.addEventListener("input",()=>{ if(qIn.value.trim()) $("#regionChips .chip").forEach(x=>x.classList.remove("on")); });
+    $("#regionChips .chip").forEach(c=>c.addEventListener("click",()=>{ qIn.value=""; }));
+  }
   const sf=$("#search"); if(sf) sf.addEventListener("submit",e=>{
     e.preventDefault();
-    if(idxReady) window.open(idx($("#regionChips .on").textContent),"_blank","noopener");
-    else toForm("Buy",$("#regionChips .on").textContent);
+    const typed=qIn&&qIn.value.trim();
+    const chip=$("#regionChips .on"); const area=chip?chip.textContent:"San Francisco";
+    if(idxReady) window.open(typed?idxQ(typed):idx(area),"_blank","noopener");
+    else toForm("Buy",typed||area);
   });
 
   // Communities (homepage only)

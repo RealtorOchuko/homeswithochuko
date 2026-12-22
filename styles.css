@@ -416,3 +416,8 @@ footer .brand .mark{height:40px}
 
 /* About page title */
 .about h1{font-size:clamp(38px,4.8vw,58px);margin:14px 0 18px}
+
+/* Search: city or ZIP box */
+.search-q{margin-bottom:14px}
+.search-q input{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%236B655C' stroke-width='1.6'%3E%3Ccircle cx='7' cy='7' r='5.5'/%3E%3Cpath d='M11 11l4 4'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:14px center;padding-left:40px}
+.chips-label{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
