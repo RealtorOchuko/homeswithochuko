@@ -9,7 +9,7 @@
 // Each form becomes a "Seller Inquiry" or "General Inquiry" event, which is the
 // way Follow Up Boss asks custom websites to send leads. The tags below start
 // the matching automation:
-//   seller-guide -> "Seller Nurture – Guide"
+//   seller-guide -> also starts the "Seller Lead Drip" action plan (see ACTION_PLANS)
 //   home-value   -> "Seller Nurture – Home Value"
 
 const ALLOWED_ORIGINS = [/^https:\/\/(www\.)?homeswithochuko\.com$/, /^https:\/\/[a-z0-9-]+\.netlify\.app$/];
@@ -31,6 +31,14 @@ const KINDS = {
   "sell-smart":   { type: "Seller Inquiry", source: `${SITE} - Sell-Smart`,   tags: ["Seller", "sell-smart", "website"] },
   "contact":      { type: "General Inquiry", source: `${SITE} - Contact`,     tags: ["website"] }
 };
+
+// Follow Up Boss action plans to start automatically, by lead kind.
+// Find a plan's ID in Follow Up Boss (Admin > Action Plans) or ask Claude.
+const ACTION_PLANS = {
+  "seller-guide": 2 // Seller Lead Drip
+};
+
+const auth = (key) => "Basic " + Buffer.from(key + ":").toString("base64");
 
 const LABELS = {
   intent: "Request", guide: "Guide", address: "Address", unit: "Unit", zip: "ZIP",
@@ -113,6 +121,27 @@ exports.handler = async (event) => {
       console.error("Follow Up Boss returned", r.status, (await r.text()).slice(0, 500));
       return { statusCode: 502, headers, body: '{"ok":false}' };
     }
+
+    // Start the matching action plan. Never blocks or fails the lead.
+    const planId = ACTION_PLANS[kind];
+    if (planId) {
+      try {
+        const person = await r.json().catch(() => ({}));
+        if (person && person.id) {
+          const a = await fetch("https://api.followupboss.com/v1/actionPlansPeople", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Authorization: auth(key), "X-System": "homeswithochuko" },
+            body: JSON.stringify({ personId: person.id, actionPlanId: planId })
+          });
+          if (!a.ok) console.error("Could not start action plan", planId, a.status, (await a.text()).slice(0, 300));
+        } else {
+          console.error("No person id returned; action plan not started");
+        }
+      } catch (e) {
+        console.error("Action plan step failed", e);
+      }
+    }
+
     return { statusCode: 200, headers, body: '{"ok":true}' };
   } catch (e) {
     console.error("Could not reach Follow Up Boss", e);
