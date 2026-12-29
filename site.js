@@ -3,8 +3,9 @@ const SITE_CONFIG = {
   phone:     "+15105529481",                        // digits only, with country code
   email:     "ochuko@agentochuko.com",
   calendly:  "https://calendly.com/ochuko-agentochuko/30min",
-  // Your IDX home search (sfbayhomesearch.com)
-  idxUrl:    "https://search.sfbayhomesearch.com/search/map",
+  // Your IDX home search. Paused (Dec 2026) while Google Ads reviews the linked IDX site.
+  // To turn it back on, paste the IDX search URL here (and set IDX_ENABLED = true in listings.js).
+  idxUrl:    "",
   // Which cities each search button covers
   idxRegions: {
     "San Francisco": ["San Francisco"],
@@ -48,7 +49,7 @@ const COMMUNITIES = [
   $$("[data-sms]").forEach(a=>a.href="sms:"+C.phone);
   $$("[data-mail]").forEach(a=>a.href="mailto:"+C.email);
   // Until Calendly / IDX are set up, those buttons fall back to the contact form
-  const calReady=!C.calendly.includes("your-link"), idxReady=!C.idxUrl.includes("your-idx-provider");
+  const calReady=!C.calendly.includes("your-link"), idxReady=!!C.idxUrl&&!C.idxUrl.includes("your-idx-provider");
   const toForm=(intent,area)=>{const s=$("#start");if(!s){location.href="index.html#start";return}
     const o=$(`.opt[data-v="${intent}"]`);if(o)o.click();if(area&&$("#areas"))$("#areas").value=area;s.scrollIntoView({behavior:"smooth"})};
   $$("[data-cal]").forEach(a=>{ if(calReady){a.href=C.calendly;a.target="_blank";a.rel="noopener"}

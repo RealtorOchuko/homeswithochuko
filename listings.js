@@ -1,17 +1,24 @@
 /* Live MLS listings on homeswithochuko.com
-   Shows your IDX provider's listing widgets (search.sfbayhomesearch.com) anywhere a page has
+   Shows your IDX provider's listing widgets anywhere a page has
    <div class="YLOPO_resultsWidget" data-search='{...}'></div>. The widget script loads only when
    a listings section is about to scroll into view, so pages stay fast. */
 (function () {
+  // Paused (Dec 2026) while Google Ads reviews the IDX site. Set to true to show listings again.
+  var IDX_ENABLED = false;
+  var IDX_DOMAIN = "";            // e.g. your IDX search domain, when re-enabling
   var boxes = document.querySelectorAll(".YLOPO_resultsWidget");
   if (!boxes.length) return;
-  window.YLOPO_WIDGETS = window.YLOPO_WIDGETS || { domain: "search.sfbayhomesearch.com", openInNewTab: true };
+  if (!IDX_ENABLED || !IDX_DOMAIN) {
+    boxes.forEach(function (b) { var sec = b.closest("section"); (sec || b).style.display = "none"; });
+    return;
+  }
+  window.YLOPO_WIDGETS = window.YLOPO_WIDGETS || { domain: IDX_DOMAIN, openInNewTab: true };
   var loaded = false;
   function load() {
     if (loaded) return;
     loaded = true;
     var s = document.createElement("script");
-    s.src = "https://search.sfbayhomesearch.com/build/js/widgets-1.0.0.js";
+    s.src = "https://" + IDX_DOMAIN + "/build/js/widgets-1.0.0.js";
     s.defer = true;
     document.head.appendChild(s);
   }
